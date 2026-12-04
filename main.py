@@ -1,12 +1,23 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"\nScreen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}\n")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    # FPS limiting vars
+    clock = pygame.time.Clock()
+    dt = 0.0
+    counter = 0.0
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
+    avatar = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
         log_state()
@@ -16,7 +27,22 @@ def main():
                 return
 
         pygame.Surface.fill(screen, (0,0,0))
+
+        #avatar.draw(screen)
+        #avatar.update(dt)
+        updatable.update(dt)
+        for item in drawable:
+            item.draw(screen)
+
         pygame.display.flip()
 
+        dt = clock.tick(60) / 1000
+        #print(dt)
+        counter += dt
+        if counter >= 5.0:
+            print(f"{counter:.4f} seconds has elapsed")
+            counter = 0.0
+
+        
 if __name__ == "__main__":
     main()
