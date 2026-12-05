@@ -53,7 +53,8 @@ def main():
             for projectile in shots:
                 if rock.collides_with(projectile):
                     log_event("asteroid_shot")
-                    rock.kill()
+                    #rock.kill()
+                    rock.split()
                     projectile.kill()
 
         pygame.display.flip()
